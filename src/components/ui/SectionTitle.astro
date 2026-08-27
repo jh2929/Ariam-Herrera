@@ -1,0 +1,50 @@
+---
+import Badge from './Badge.astro';
+
+interface Props {
+  tag?: string;
+  tagVariant?: 'brand' | 'secondary' | 'neutral';
+  title: string;
+  highlightedWord?: string;
+  subtitle?: string;
+  align?: 'left' | 'center';
+  className?: string;
+}
+
+const {
+  tag,
+  tagVariant = 'brand',
+  title,
+  highlightedWord,
+  subtitle,
+  align = 'center',
+  className = '',
+} = Astro.props;
+
+const alignmentClasses = align === 'center' ? 'text-center mx-auto' : 'text-left';
+---
+
+<div class={`max-w-3xl mb-12 sm:mb-16 ${alignmentClasses} ${className}`}>
+  {
+    tag && (
+      <div class={`mb-4 flex ${align === 'center' ? 'justify-center' : 'justify-start'}`}>
+        <Badge variant={tagVariant} size="md">
+          {tag}
+        </Badge>
+      </div>
+    )
+  }
+  <h2
+    class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-content-primary leading-[1.15]"
+  >
+    {title}
+    {highlightedWord && <span class="text-brand-500"> {highlightedWord}</span>}
+  </h2>
+  {
+    subtitle && (
+      <p class="mt-4 text-base sm:text-lg text-content-secondary leading-relaxed text-balance">
+        {subtitle}
+      </p>
+    )
+  }
+</div>

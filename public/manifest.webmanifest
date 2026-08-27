@@ -1,0 +1,17 @@
+{
+  "name": "Ariam Herrera | English Educator",
+  "short_name": "Ariam English",
+  "description": "Professional English Lessons, Fluency Coaching & Exam Preparation by Ariam Herrera.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FCFCFC",
+  "theme_color": "#1D7A5F",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

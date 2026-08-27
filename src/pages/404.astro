@@ -1,0 +1,143 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Container from '../components/ui/Container.astro';
+import { siteConfig } from '../config/site.config';
+import {
+  Home,
+  MessageCircle,
+  Sparkles,
+  ArrowRight,
+  Compass,
+  Globe,
+  HelpCircle,
+} from 'lucide-react';
+---
+
+<Layout
+  title="Página No Encontrada (404) | Ariam Herrera"
+  description="La página solicitada no fue encontrada. Regresa al inicio para descubrir clases de inglés personalizadas 100% online."
+>
+  <section class="relative pt-32 pb-24 sm:pt-40 sm:pb-32 min-h-[85vh] flex items-center justify-center bg-background overflow-hidden">
+    {/* Subtle ambient lighting gradients */}
+    <div
+      class="absolute top-1/4 left-1/2 -translate-x-1/2 -z-10 w-[500px] h-[500px] rounded-full bg-brand-100/50 blur-3xl pointer-events-none"
+    >
+    </div>
+    <div
+      class="absolute bottom-10 right-10 -z-10 w-72 h-72 rounded-full bg-emerald-100/40 blur-3xl pointer-events-none"
+    >
+    </div>
+
+    <Container size="lg">
+      <div class="max-w-2xl mx-auto text-center space-y-8 animate-fade-up">
+        {/* Floating 404 Visual Pill */}
+        <div class="relative inline-flex items-center justify-center">
+          <div class="relative">
+            <span
+              class="text-8xl sm:text-9xl font-extrabold text-brand-500/15 tracking-tighter font-display select-none"
+            >
+              404
+            </span>
+            <div
+              class="absolute inset-0 flex items-center justify-center"
+            >
+              <div
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white border border-border shadow-premium"
+              >
+                <div class="w-8 h-8 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center">
+                  <Compass className="w-5 h-5 animate-spin-slow" />
+                </div>
+                <span class="text-sm font-bold text-content-primary">
+                  Página No Encontrada
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Headings */}
+        <div class="space-y-3">
+          <h1
+            class="text-3xl sm:text-5xl font-extrabold text-content-primary tracking-tight font-display text-balance"
+          >
+            ¡Ups! Parece que esta página se perdió en la conversación.
+          </h1>
+          <p
+            class="text-base sm:text-lg text-content-secondary leading-relaxed text-balance max-w-lg mx-auto"
+          >
+            El enlace que buscas no existe o fue reubicado. No te preocupes, ¡vamos a retomar la ruta hacia tu fluidez en inglés!
+          </p>
+        </div>
+
+        {/* Primary Call to Action Buttons */}
+        <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+          <a
+            href="/"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-bold text-white bg-brand-500 hover:bg-brand-hover shadow-subtle hover:scale-105 active:scale-95 transition-all text-sm"
+          >
+            <Home className="w-4 h-4" />
+            <span>Volver al Inicio</span>
+          </a>
+
+          <button
+            type="button"
+            data-open-booking
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 border border-brand-200 shadow-subtle hover:scale-105 active:scale-95 transition-all text-sm cursor-pointer"
+          >
+            <Sparkles className="w-4 h-4 text-brand-600" />
+            <span>Agendar Clase Gratis</span>
+          </button>
+
+          <a
+            href={siteConfig.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 shadow-subtle transition-all text-sm"
+          >
+            <MessageCircle className="w-4 h-4 text-emerald-600" />
+            <span>WhatsApp</span>
+          </a>
+        </div>
+
+        {/* Helpful quick directory */}
+        <div class="pt-8 border-t border-border/80">
+          <p class="text-xs font-bold uppercase tracking-wider text-content-muted mb-4">
+            Secciones recomendadas
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <a
+              href="/#about"
+              class="px-3.5 py-1.5 rounded-full text-xs font-medium text-content-secondary hover:text-brand-600 hover:bg-white border border-transparent hover:border-border transition-all"
+            >
+              Sobre mí
+            </a>
+            <a
+              href="/#experience"
+              class="px-3.5 py-1.5 rounded-full text-xs font-medium text-content-secondary hover:text-brand-600 hover:bg-white border border-transparent hover:border-border transition-all"
+            >
+              Experiencia (Setacademy)
+            </a>
+            <a
+              href="/#services"
+              class="px-3.5 py-1.5 rounded-full text-xs font-medium text-content-secondary hover:text-brand-600 hover:bg-white border border-transparent hover:border-border transition-all"
+            >
+              Servicios & Clases
+            </a>
+            <a
+              href="/#process"
+              class="px-3.5 py-1.5 rounded-full text-xs font-medium text-content-secondary hover:text-brand-600 hover:bg-white border border-transparent hover:border-border transition-all"
+            >
+              Metodología CLT
+            </a>
+            <a
+              href="/#faq"
+              class="px-3.5 py-1.5 rounded-full text-xs font-medium text-content-secondary hover:text-brand-600 hover:bg-white border border-transparent hover:border-border transition-all"
+            >
+              Preguntas Frecuentes
+            </a>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+</Layout>

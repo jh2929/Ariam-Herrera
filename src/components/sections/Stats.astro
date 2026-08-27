@@ -1,0 +1,24 @@
+---
+import Container from '../ui/Container.astro';
+import { StatCounter } from '../ui/StatCounter';
+import { statsData } from '../../data/stats';
+---
+
+<section class="py-16 sm:py-24 bg-white relative overflow-hidden">
+  <Container size="xl">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {
+        statsData.map((stat, idx) => (
+          <StatCounter
+            client:visible
+            index={idx}
+            value={stat.value}
+            suffix={stat.suffix}
+            label={stat.label}
+            description={stat.description}
+          />
+        ))
+      }
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,9 @@
+# Robots.txt for https://ariamherrera.com
+# Search Console & Global Search Engines Indexing
+
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://ariamherrera.com/sitemap-index.xml
+Sitemap: https://ariamherrera.com/sitemap-0.xml

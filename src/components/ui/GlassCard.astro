@@ -1,0 +1,18 @@
+---
+interface Props {
+  className?: string;
+  hoverEffect?: boolean;
+}
+
+const { className = '', hoverEffect = true } = Astro.props;
+
+const hoverStyle = hoverEffect
+  ? 'transition-all duration-300 hover:shadow-float hover:-translate-y-1 hover:border-brand-300/60'
+  : '';
+---
+
+<div
+  class={`glass-card rounded-2xl shadow-subtle p-5 sm:p-6 ${hoverStyle} ${className}`}
+>
+  <slot />
+</div>

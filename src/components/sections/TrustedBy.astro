@@ -1,0 +1,90 @@
+---
+import Container from '../ui/Container.astro';
+import {
+  GraduationCap,
+  Globe,
+  Building2,
+  BookOpen,
+  ShieldCheck,
+} from 'lucide-react';
+
+const badges = [
+  {
+    icon: GraduationCap,
+    labelKey: 'trusted.items.0.label',
+    subKey: 'trusted.items.0.sub',
+    label: 'Certificación A1 & A2',
+    sub: 'Acreditada por Setacademy.CA',
+  },
+  {
+    icon: Building2,
+    labelKey: 'trusted.items.1.label',
+    subKey: 'trusted.items.1.sub',
+    label: 'Setacademy.CA',
+    sub: 'Tinaquillo, Edo. Cojedes (RIF 506495066)',
+  },
+  {
+    icon: Globe,
+    labelKey: 'trusted.items.2.label',
+    subKey: 'trusted.items.2.sub',
+    label: 'Inglés Comercial & Laboral',
+    sub: 'El Idioma Más Comercial del Mundo',
+  },
+  {
+    icon: BookOpen,
+    labelKey: 'trusted.items.3.label',
+    subKey: 'trusted.items.3.sub',
+    label: 'Ruta Hacia la Fluidez',
+    sub: 'Comunícate con el Mundo',
+  },
+  {
+    icon: ShieldCheck,
+    labelKey: 'trusted.items.4.label',
+    subKey: 'trusted.items.4.sub',
+    label: 'Metodología Comprobada',
+    sub: 'Enfoque Comunicativo CLT',
+  },
+];
+---
+
+<section class="py-10 bg-background-subtle border-y border-border/70">
+  <Container size="xl">
+    <div class="text-center mb-6">
+      <p
+        data-i18n="trusted.tag"
+        class="text-xs font-bold uppercase tracking-widest text-content-muted"
+      >
+        Experiencia Docente & Formación en Idiomas
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4 sm:gap-6 items-center justify-center">
+      {
+        badges.map((badge) => {
+          const Icon = badge.icon;
+          return (
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-white border border-border/60 shadow-subtle hover:border-brand-200 transition-all group">
+              <div class="w-8 h-8 rounded-lg bg-background-muted text-content-muted group-hover:text-brand-600 group-hover:bg-brand-50 flex items-center justify-center shrink-0 transition-colors">
+                <Icon className="w-4 h-4" />
+              </div>
+              <div class="text-left overflow-hidden">
+                <p
+                  data-i18n={badge.labelKey}
+                  class="text-xs font-bold text-content-primary truncate"
+                >
+                  {badge.label}
+                </p>
+                <p
+                  data-i18n={badge.subKey}
+                  class="text-[10px] text-content-muted truncate font-medium"
+                >
+                  {badge.sub}
+                </p>
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+  </Container>
+</section>

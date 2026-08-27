@@ -1,0 +1,127 @@
+---
+import Container from '../ui/Container.astro';
+import SectionTitle from '../ui/SectionTitle.astro';
+import { servicesData } from '../../data/services';
+import {
+  UserCheck,
+  MessageSquare,
+  Briefcase,
+  Sparkles,
+  CheckCircle2,
+  ArrowRight,
+} from 'lucide-react';
+
+const iconMap = {
+  UserCheck,
+  MessageSquare,
+  Briefcase,
+};
+---
+
+<section id="services" class="py-20 sm:py-28 lg:py-32 bg-background relative">
+  <Container size="xl">
+    <div class="max-w-3xl mb-12 sm:mb-16 text-center mx-auto">
+      <div class="mb-4 flex justify-center">
+        <span
+          data-i18n="services.tag"
+          class="inline-flex items-center gap-1.5 rounded-full border transition-colors bg-brand-100 text-brand-700 border-brand-200/70 px-3 py-1 text-xs sm:text-sm font-medium"
+        >
+          Programas de Aprendizaje a Medida
+        </span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-content-primary leading-[1.15]">
+        <span data-i18n="services.titleStart">Servicios Clave para</span>
+        <span data-i18n="services.titleHighlight" class="text-brand-500"> Resultados Reales</span>
+      </h2>
+      <p
+        data-i18n="services.subtitle"
+        class="mt-4 text-base sm:text-lg text-content-secondary leading-relaxed text-balance"
+      >
+        Rutas de aprendizaje diseñadas para acelerar tu confianza al hablar, tu carrera internacional y el éxito en certificaciones.
+      </p>
+    </div>
+
+    <!-- 3-Service Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+      {
+        servicesData.map((service, index) => {
+          const IconComponent = iconMap[service.iconName as keyof typeof iconMap] || Sparkles;
+          return (
+            <div
+              class={`group relative rounded-3xl p-6 sm:p-8 bg-white border transition-all duration-300 flex flex-col justify-between ${
+                service.isPopular
+                  ? 'border-brand-300 shadow-subtle ring-1 ring-brand-100'
+                  : 'border-border shadow-subtle hover:border-brand-300'
+              } hover:-translate-y-1`}
+            >
+              {/* Top Row: Icon & Badges */}
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-6">
+                  <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center group-hover:bg-brand-500 group-hover:text-white transition-colors duration-300 shadow-subtle">
+                    <IconComponent className="w-6 h-6" />
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    {service.isPopular && (
+                      <span
+                        data-i18n="services.popularBadge"
+                        class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200"
+                      >
+                        ★ Más Popular
+                      </span>
+                    )}
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-background-subtle text-content-secondary border border-border">
+                      {service.level}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Title & Subtitle */}
+                <h3
+                  data-i18n={`services.items.${index}.title`}
+                  class="text-xl font-bold text-content-primary tracking-tight group-hover:text-brand-600 transition-colors"
+                >
+                  {service.title}
+                </h3>
+                <p
+                  data-i18n={`services.items.${index}.subtitle`}
+                  class="text-xs font-medium text-brand-600/90 mt-1 mb-3"
+                >
+                  {service.subtitle}
+                </p>
+                <p
+                  data-i18n={`services.items.${index}.description`}
+                  class="text-xs sm:text-sm text-content-secondary leading-relaxed mb-6"
+                >
+                  {service.description}
+                </p>
+
+                {/* Feature checklist */}
+                <div class="space-y-2.5 pt-4 border-t border-border/60 mb-6">
+                  {service.features.map((feat, fIdx) => (
+                    <div class="flex items-start gap-2 text-xs sm:text-sm text-content-primary">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-brand-500 shrink-0 mt-0.5" />
+                      <span data-i18n={`services.items.${index}.features.${fIdx}`}>{feat}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Action Button */}
+              <div class="pt-4 border-t border-border/50">
+                <button
+                  type="button"
+                  data-open-booking
+                  class="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-content-primary bg-background-subtle hover:bg-brand-500 hover:text-white border border-border hover:border-transparent transition-all duration-200 flex items-center justify-center gap-2 group-hover:shadow-subtle cursor-pointer"
+                >
+                  <span data-i18n="services.bookProgram">Consultar / Reservar Este Programa</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                </button>
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+  </Container>
+</section>

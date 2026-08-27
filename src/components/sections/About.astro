@@ -1,0 +1,134 @@
+---
+import Container from '../ui/Container.astro';
+import Badge from '../ui/Badge.astro';
+import {
+  MessageSquare,
+  BookOpen,
+  Briefcase,
+  Users,
+  Award,
+  Sparkles,
+  Heart,
+  CheckCircle2,
+  Lightbulb,
+} from 'lucide-react';
+
+const specialties = [
+  { icon: MessageSquare, label: 'Conversación & Fluidez', key: 'about.disciplines.0', color: 'text-brand-600' },
+  { icon: BookOpen, label: 'Gramática Práctica & Estructura', key: 'about.disciplines.1', color: 'text-secondary-600' },
+  { icon: Briefcase, label: 'Inglés Comercial & Laboral', key: 'about.disciplines.2', color: 'text-amber-600' },
+  { icon: Users, label: 'Adultos & Crecimiento Personal', key: 'about.disciplines.3', color: 'text-emerald-600' },
+  { icon: Heart, label: 'Niños & Adolescentes', key: 'about.disciplines.4', color: 'text-rose-600' },
+  { icon: Award, label: 'Certificación A1 & A2 (Setacademy)', key: 'about.disciplines.5', color: 'text-indigo-600' },
+];
+---
+
+<section id="about" class="py-20 sm:py-28 lg:py-32 bg-white">
+  <Container size="xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      {/* Left Column: Visual Composition */}
+      <div class="lg:col-span-5 relative">
+        <div class="relative max-w-md mx-auto">
+          {/* Main Photo with smooth frame & lazy loading */}
+          <div class="rounded-3xl overflow-hidden shadow-subtle border border-border">
+            <img
+              src="/images/teaching-setup.jpg"
+              alt="Interactive online English teaching setup with Ariam Herrera"
+              width={600}
+              height={500}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-[400px] object-cover hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+
+          {/* Floating Philosophy Card */}
+          <div
+            class="absolute -bottom-6 -right-4 sm:-right-6 glass-card rounded-2xl p-5 shadow-premium border border-border max-w-[260px] bg-white/95"
+          >
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-7 h-7 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center">
+                <Lightbulb className="w-4 h-4" />
+              </span>
+              <span data-i18n="about.cltTitle" class="text-xs font-bold text-content-primary">Metodología Comunicativa CLT</span>
+            </div>
+            <p data-i18n="about.cltQuote" class="text-xs text-content-secondary leading-relaxed">
+              "No memorizamos listas eternas de reglas; usamos el inglés de forma práctica y real desde el primer día."
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Right Column: Narrative & Specialties */}
+      <div class="lg:col-span-7 space-y-6">
+        <div class="space-y-2">
+          <Badge variant="brand" size="md">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span data-i18n="about.tag">Sobre Ariam Herrera</span>
+          </Badge>
+          <h2
+            class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-content-primary font-display"
+          >
+            <span data-i18n="about.titleStart">Apasionada por empoderar</span> <span data-i18n="about.titleHighlight" class="text-brand-500">Cada Voz</span><span data-i18n="about.titleEnd">.</span>
+          </h2>
+        </div>
+
+        <p data-i18n="about.p1" class="text-base sm:text-lg text-content-secondary leading-relaxed">
+          ¡Hola! Soy Ariam, una profesional de la enseñanza con amplia experiencia en Setacademy.CA (RIF J-506495066, Tinaquillo, Cojedes), donde he impartido conocimientos por más de 2 años y sigo activa como docente certificada A1 y A2. Mi objetivo es guiarte hacia la fluidez del idioma para que puedas comunicarte con el mundo a través del idioma más comercial del planeta: el inglés.
+        </p>
+
+        <p data-i18n="about.p2" class="text-sm sm:text-base text-content-secondary leading-relaxed">
+          Las clases se imparten 100% online. Si te encuentras en Venezuela, Estado Cojedes y deseas una modalidad presencial, podemos coordinarlo directamente por mensaje de WhatsApp. Diseño cada sesión a la medida de tu ritmo y estilo de aprendizaje.
+        </p>
+
+        {/* Highlights List */}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div class="flex items-start gap-2.5">
+            <CheckCircle2 className="w-4 h-4 text-brand-500 shrink-0 mt-0.5" />
+            <span data-i18n="about.highlights.0" class="text-xs sm:text-sm font-medium text-content-primary">
+              Aprendizaje Activo Centrado en el Alumno
+            </span>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <CheckCircle2 className="w-4 h-4 text-brand-500 shrink-0 mt-0.5" />
+            <span data-i18n="about.highlights.1" class="text-xs sm:text-sm font-medium text-content-primary">
+              Corrección Amable y Continua en Tiempo Real
+            </span>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <CheckCircle2 className="w-4 h-4 text-brand-500 shrink-0 mt-0.5" />
+            <span data-i18n="about.highlights.2" class="text-xs sm:text-sm font-medium text-content-primary">
+              Fonética y Reducción de Acento
+            </span>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <CheckCircle2 className="w-4 h-4 text-brand-500 shrink-0 mt-0.5" />
+            <span data-i18n="about.highlights.3" class="text-xs sm:text-sm font-medium text-content-primary">
+              Seguimiento Continuo & Recursos Digitales
+            </span>
+          </div>
+        </div>
+
+        {/* Areas of Focus Badges */}
+        <div class="pt-6 border-t border-border">
+          <h3 data-i18n="about.disciplinesTag" class="text-xs font-bold text-content-muted uppercase tracking-wider mb-4">
+            Áreas de Especialización
+          </h3>
+          <div class="flex flex-wrap gap-2.5">
+            {
+              specialties.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-background-subtle border border-border/80 text-xs sm:text-sm font-semibold text-content-primary hover:border-brand-300 hover:bg-brand-50 transition-all">
+                    <Icon className={`w-4 h-4 ${item.color}`} />
+                    <span data-i18n={item.key}>{item.label}</span>
+                  </div>
+                );
+              })
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

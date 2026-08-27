@@ -1,0 +1,102 @@
+---
+import Container from '../ui/Container.astro';
+import { experienceData } from '../../data/experience';
+import {
+  Calendar,
+  Building2,
+  Sparkles,
+} from 'lucide-react';
+---
+
+<section
+  id="experience"
+  class="py-20 sm:py-28 lg:py-32 bg-background-subtle border-y border-border/80 relative"
+>
+  <Container size="xl">
+    <div class="max-w-3xl mb-12 sm:mb-16 text-center mx-auto">
+      <div class="mb-4 flex justify-center">
+        <span
+          data-i18n="experience.tag"
+          class="inline-flex items-center gap-1.5 rounded-full border transition-colors bg-secondary-100 text-secondary-600 border-secondary-100 px-3 py-1 text-xs sm:text-sm font-medium"
+        >
+          Trayectoria & Pedagogía
+        </span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-content-primary leading-[1.15]">
+        <span data-i18n="experience.titleStart">Experiencia Académica &</span>
+        <span data-i18n="experience.titleHighlight" class="text-brand-500"> Docente</span>
+      </h2>
+      <p
+        data-i18n="experience.subtitle"
+        class="mt-4 text-base sm:text-lg text-content-secondary leading-relaxed text-balance"
+      >
+        Dedicación comprobada en Setacademy.CA (Tinaquillo, Edo. Cojedes), tutorías de idiomas y coaching privado internacional.
+      </p>
+    </div>
+
+    {/* Horizontal Timeline Container */}
+    <div class="relative mt-12 sm:mt-16">
+      {/* Horizontal connecting track on desktop */}
+      <div
+        class="hidden md:block absolute top-6 left-12 right-12 h-0.5 bg-gradient-to-r from-brand-300 via-brand-500 to-brand-300 z-0"
+      >
+      </div>
+
+      {/* Responsive Horizontal Grid */}
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+        {
+          experienceData.map((item, index) => {
+            return (
+              <div class="group relative flex flex-col justify-between rounded-3xl bg-white border border-border p-6 sm:p-7 shadow-subtle hover:border-brand-300 transition-all duration-300 hover:-translate-y-1">
+                <div>
+                  {/* Top Node & Year Badge */}
+                  <div class="flex items-center justify-between gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-500 text-white font-bold text-base flex items-center justify-center shadow-subtle group-hover:scale-105 transition-transform duration-200 shrink-0">
+                      0{index + 1}
+                    </div>
+
+                    <span
+                      data-i18n={`experience.items.${index}.year`}
+                      class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-brand-50 text-brand-700 border border-brand-200"
+                    >
+                      <Calendar className="w-3.5 h-3.5" />
+                      {item.year}
+                    </span>
+                  </div>
+
+                  {/* Role Title */}
+                  <h3
+                    data-i18n={`experience.items.${index}.role`}
+                    class="text-lg font-bold text-content-primary leading-snug group-hover:text-brand-600 transition-colors mb-2"
+                  >
+                    {item.role}
+                  </h3>
+
+                  {/* Place / Institution */}
+                  <p class="text-xs sm:text-sm font-semibold text-brand-600 mb-4 flex items-center gap-1.5">
+                    <Building2 className="w-4 h-4 shrink-0" />
+                    <span data-i18n={`experience.items.${index}.place`}>{item.place}</span>
+                  </p>
+
+                  {/* Description */}
+                  <p
+                    data-i18n={`experience.items.${index}.description`}
+                    class="text-xs sm:text-sm text-content-secondary leading-relaxed"
+                  >
+                    {item.description}
+                  </p>
+                </div>
+
+                {/* Subtle bottom indicator */}
+                <div class="pt-5 mt-6 border-t border-border/60 flex items-center gap-1.5 text-brand-600 font-semibold text-xs">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Experiencia Comprobada</span>
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </Container>
+</section>

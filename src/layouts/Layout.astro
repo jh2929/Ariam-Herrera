@@ -1,0 +1,52 @@
+---
+import SEO from '../components/common/SEO.astro';
+import { Navbar } from '../components/common/Navbar';
+import Footer from '../components/common/Footer.astro';
+import FloatingWhatsApp from '../components/common/FloatingWhatsApp.astro';
+import { ModalBooking } from '../components/ui/ModalBooking';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const { title, description, image } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <SEO title={title} description={description} image={image} />
+  </head>
+  <body class="min-h-screen bg-background text-content-primary flex flex-col antialiased selection:bg-brand-100 selection:text-brand-800">
+    <!-- Skip to main content for accessibility -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-brand-500 focus:text-white focus:rounded-xl focus:shadow-subtle font-semibold text-sm"
+    >
+      Skip to content
+    </a>
+
+    <!-- Top floating navigation -->
+    <Navbar client:load />
+
+    <!-- Main landmark -->
+    <main id="main-content" class="flex-grow">
+      <slot />
+    </main>
+
+    <!-- Floating WhatsApp direct button -->
+    <FloatingWhatsApp />
+
+    <!-- Global interactive booking modal island -->
+    <ModalBooking client:idle />
+
+    <!-- Footer -->
+    <Footer />
+
+    <!-- Client-side instantaneous language translator script -->
+    <script src="../scripts/i18n-handler.js"></script>
+  </body>
+</html>

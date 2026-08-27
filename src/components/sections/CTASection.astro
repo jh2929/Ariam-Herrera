@@ -1,0 +1,89 @@
+---
+import Container from '../ui/Container.astro';
+import { siteConfig } from '../../config/site.config';
+import {
+  Sparkles,
+  ArrowRight,
+  MessageCircle,
+  CheckCircle2,
+  Calendar,
+} from 'lucide-react';
+---
+
+<section id="booking" class="py-20 sm:py-28 lg:py-32 bg-white relative overflow-hidden">
+  <Container size="xl">
+    <div
+      class="relative rounded-3xl bg-gradient-to-br from-brand-600 via-brand-500 to-[#124d3c] text-white p-8 sm:p-14 lg:p-20 shadow-subtle overflow-hidden border border-brand-400/30"
+    >
+      {/* Abstract subtle ambient circles */}
+      <div
+        class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white/10 blur-3xl pointer-events-none"
+      >
+      </div>
+      <div
+        class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-brand-300/15 blur-3xl pointer-events-none"
+      >
+      </div>
+
+      <div class="relative z-10 max-w-3xl mx-auto text-center space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-emerald-100 text-xs font-semibold border border-white/20">
+          <Calendar className="w-3.5 h-3.5 text-emerald-200" />
+          <span data-i18n="cta.limitedBadge">Cupos Limitados Disponibles Este Mes</span>
+        </div>
+
+        <h2
+          data-i18n="cta.title"
+          class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.15] font-display"
+        >
+          ¿Listo para Hablar Inglés con Total Seguridad?
+        </h2>
+
+        <p
+          data-i18n="cta.subtitle"
+          class="text-base sm:text-lg text-emerald-50/90 leading-relaxed max-w-2xl mx-auto text-balance"
+        >
+          Reserva tu sesión de diagnóstico gratuita de 20 minutos hoy. Evaluaremos tu nivel actual, identificaremos tus áreas de mejora y trazaremos tu camino personalizado hacia la fluidez.
+        </p>
+
+        {/* CTAs */}
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
+          <button
+            type="button"
+            data-open-booking
+            class="inline-flex items-center justify-center font-bold text-brand-900 bg-white hover:bg-emerald-50 shadow-subtle text-base px-8 py-4 gap-2.5 rounded-2xl transition-all duration-200 active:scale-95 cursor-pointer"
+          >
+            <Calendar className="w-4 h-4 text-brand-600" />
+            <span data-i18n="cta.bookBtn">Reservar Mi Primera Clase</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+
+          <a
+            href={siteConfig.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center font-bold text-white bg-white/15 hover:bg-white/25 border border-white/30 text-base px-7 py-4 gap-2.5 rounded-2xl backdrop-blur-md transition-all duration-200 active:scale-95"
+          >
+            <MessageCircle className="w-4 h-4 text-emerald-200" />
+            <span data-i18n="cta.chatBtn">Conversar por WhatsApp</span>
+          </a>
+        </div>
+
+        {/* Benefits bar */}
+        <div class="pt-8 border-t border-white/20 flex flex-wrap items-center justify-center gap-6 text-xs text-emerald-100/90">
+          <div class="flex items-center gap-1.5">
+            <CheckCircle2 className="w-4 h-4 text-emerald-300" />
+            <span data-i18n="cta.benefit1">Diagnóstico Gratuito de 20 min</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <CheckCircle2 className="w-4 h-4 text-emerald-300" />
+            <span data-i18n="cta.benefit2">Sin Contratos de Permanencia</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <CheckCircle2 className="w-4 h-4 text-emerald-300" />
+            <span data-i18n="cta.benefit3">Plan 100% Personalizado</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

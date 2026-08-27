@@ -1,0 +1,39 @@
+---
+interface Props {
+  className?: string;
+  hoverEffect?: boolean;
+  padding?: 'none' | 'sm' | 'md' | 'lg' | 'xl';
+  bg?: 'white' | 'subtle' | 'muted';
+}
+
+const {
+  className = '',
+  hoverEffect = true,
+  padding = 'lg',
+  bg = 'white',
+} = Astro.props;
+
+const paddingMap = {
+  none: '',
+  sm: 'p-4',
+  md: 'p-6',
+  lg: 'p-6 sm:p-8',
+  xl: 'p-8 sm:p-10',
+};
+
+const bgMap = {
+  white: 'bg-white',
+  subtle: 'bg-background-subtle',
+  muted: 'bg-background-muted',
+};
+
+const hoverStyle = hoverEffect
+  ? 'transition-all duration-300 hover:shadow-premium hover:-translate-y-1 hover:border-brand-200/80'
+  : 'transition-shadow duration-200';
+---
+
+<div
+  class={`rounded-2xl border border-border/80 shadow-subtle ${bgMap[bg]} ${paddingMap[padding]} ${hoverStyle} ${className}`}
+>
+  <slot />
+</div>
